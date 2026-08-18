@@ -14,6 +14,7 @@ import {
   TOTAL_PARTS,
   type QuizState,
 } from '@/lib/quizReducer';
+import { primaryButtonClassName } from '@/lib/styles';
 
 // Lazy initializer (useReducer's 3rd argument): runs once, synchronously, before the
 // first render -- so the quiz exists from the very first paint. This avoids a
@@ -58,7 +59,7 @@ export default function QuizPage() {
         <button
           type="button"
           onClick={() => dispatch({ type: 'NEXT_PART' })}
-          className="self-start rounded bg-blue-600 px-6 py-2 text-white hover:bg-blue-700"
+          className={`self-start ${primaryButtonClassName}`}
         >
           Next
         </button>

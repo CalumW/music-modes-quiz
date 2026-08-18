@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { primaryButtonClassName } from '@/lib/styles';
 
 export default function Home() {
   return (
@@ -8,7 +9,7 @@ export default function Home() {
         Listen to a clip, identify the mode, then answer a follow-up question about its
         characteristics. 5 questions per playthrough.
       </p>
-      <Link href="/quiz" className="rounded bg-blue-600 px-6 py-2 text-white hover:bg-blue-700">
+      <Link href="/quiz" className={primaryButtonClassName}>
         Start Quiz
       </Link>
     </main>

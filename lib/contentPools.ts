@@ -14,12 +14,12 @@ const MODES: AnswerOption[] = [
 ];
 
 const b1Text: Record<string, string> = {
-  ionian: 'Bright, happy, and stable — the "default" major sound.',
+  ionian: 'Bright, happy, and stable - the "default" major sound.',
   dorian: 'Mellow but hopeful; minor with a lifted, jazzy edge.',
-  phrygian: 'Dark, tense, exotic — a flamenco/metal feel.',
+  phrygian: 'Dark, tense, exotic - a flamenco/metal feel.',
   lydian: 'Dreamy, floating, slightly unresolved brightness.',
   mixolydian: 'Bluesy, confident major with a laid-back edge.',
-  aeolian: 'Sad, introspective — the natural minor sound.',
+  aeolian: 'Sad, introspective - the natural minor sound.',
   locrian: 'Unstable, dissonant, rarely used as a "home" sound.',
 };
 
@@ -42,8 +42,6 @@ const audioItems: AudioItem[] = MODES.map((mode) => ({
   correctAnswerId: mode.id,
 }));
 
-// TODO: replace with real content. Labels are deliberately marked "Placeholder" so it's
-// obvious which answers still need real music-theory text before this ships.
 const b1: FollowUpQuestion = {
   id: 'b1',
   prompt: 'What are the emotional characteristics of the {mode} mode?',

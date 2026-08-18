@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ResultsScreen } from '@/components/ResultsScreen';
 import { TOTAL_PARTS } from '@/lib/quizReducer';
+import { primaryButtonClassName } from '@/lib/styles';
 
 interface ResultsPageProps {
   // As of Next.js 15+, searchParams is a Promise, not a plain object -- must be awaited.
@@ -17,7 +18,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
   return (
     <main className="mx-auto flex max-w-xl flex-col items-center gap-6 p-8">
       <ResultsScreen score={safeScore} total={TOTAL_PARTS} />
-      <Link href="/quiz" className="rounded bg-blue-600 px-6 py-2 text-white hover:bg-blue-700">
+      <Link href="/quiz" className={primaryButtonClassName}>
         Play again
       </Link>
     </main>

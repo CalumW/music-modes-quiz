@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { primaryButtonClassName } from '@/lib/styles';
 
 interface AudioPlayerProps {
   src: string;
@@ -35,7 +36,7 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
       <button
         type="button"
         onClick={handleClick}
-        className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+        className={primaryButtonClassName}
       >
         {isPlaying ? 'Playing…' : hasPlayed ? 'Replay' : 'Play'}
       </button>
