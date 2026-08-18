@@ -13,11 +13,31 @@ const MODES: AnswerOption[] = [
   { id: 'locrian', label: 'Locrian' },
 ];
 
+const b1Text: Record<string, string> = {
+  ionian: 'Bright, happy, and stable — the "default" major sound.',
+  dorian: 'Mellow but hopeful; minor with a lifted, jazzy edge.',
+  phrygian: 'Dark, tense, exotic — a flamenco/metal feel.',
+  lydian: 'Dreamy, floating, slightly unresolved brightness.',
+  mixolydian: 'Bluesy, confident major with a laid-back edge.',
+  aeolian: 'Sad, introspective — the natural minor sound.',
+  locrian: 'Unstable, dissonant, rarely used as a "home" sound.',
+};
+
+const b2Text: Record<string, string> = {
+  ionian: 'No alterations (major)',
+  dorian: 'Flat 3rd, flat 7th',
+  phrygian: 'Flat 2nd, flat 3rd, flat 6th, flat 7th',
+  lydian: 'Sharp 4th',
+  mixolydian: 'Flat 7th',
+  aeolian: 'Flat 3rd, flat 6th, flat 7th (natural minor)',
+  locrian: 'Flat 2nd, flat 3rd, flat 5th, flat 6th, flat 7th',
+};
+
 const partAAnswerPool: AnswerOption[] = MODES;
 
 const audioItems: AudioItem[] = MODES.map((mode) => ({
   id: `audio-${mode.id}`,
-  audioSrc: `/audio/placeholder-${mode.id}.wav`,
+  audioSrc: `/audio/${mode.id}.mp3`,
   prompt: 'What mode is this?',
   correctAnswerId: mode.id,
 }));
@@ -29,7 +49,7 @@ const b1: FollowUpQuestion = {
   prompt: 'What are the emotional characteristics of the {mode} mode?',
   answerPool: MODES.map((mode) => ({
     id: mode.id,
-    label: `Placeholder B1 answer — ${mode.label}`,
+    label: b1Text[mode.id],
   })),
 };
 
@@ -38,7 +58,7 @@ const b2: FollowUpQuestion = {
   prompt: 'What alterations are made to the scale in the {mode} mode?',
   answerPool: MODES.map((mode) => ({
     id: mode.id,
-    label: `Placeholder B2 answer — ${mode.label}`,
+    label: b2Text[mode.id],
   })),
 };
 
