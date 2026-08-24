@@ -180,8 +180,10 @@ don't need to be re-explained every session. Feel free to ask why any of these e
 - `npm run build` -- production build
 - `npm run lint` -- run ESLint
 - `npm run typecheck` -- run TypeScript checks (if configured separately)
+- `npm test` -- run the test suite once (Vitest)
+- `npm run test:watch` -- run the test suite in watch mode, for local dev
 
-Run lint and typecheck before considering a task complete.
+Run lint, typecheck, and the test suite before considering a task complete.
 
 ## What NOT to do
 
@@ -196,7 +198,11 @@ Run lint and typecheck before considering a task complete.
 
 ## Testing
 
-- I'm not sure what to put here, as I have little experience with testing, and especially with React and Next.js. I may ask for your suggestions once it comes to testing the project.
+- **Vitest** is the test runner -- lightweight, no config needed beyond what's already in the repo, and handles plain TypeScript files without extra transform setup.
+- Test files are colocated with the code they test (`lib/generateQuiz.test.ts` next to `lib/generateQuiz.ts`, etc.), not in a separate top-level test directory.
+- Currently covered: `lib/generateQuiz.ts` and `lib/quizReducer.ts` -- both pure, framework-free functions, so no React rendering or DOM environment is needed for them.
+- `generateQuiz.ts` is random per call, so its tests run `generateQuiz` 100 times per invariant in a loop rather than asserting on a single call -- a single run passing could just be luck.
+- No component/UI tests yet (nothing using React Testing Library or a DOM environment like `jsdom`). If that's wanted later, it'll need `@testing-library/react` plus a DOM environment added to the Vitest config -- flag it as a new dependency first, per "What NOT to do" below.
 
 ## Working with me
 
