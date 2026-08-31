@@ -30,7 +30,7 @@ export function QuestionCard({
 
       {isAnswered && (
         <p className={`font-medium ${answeredCorrectly ? 'text-green-700' : 'text-red-700'}`}>
-          {answeredCorrectly ? 'Correct!' : 'Not quite — the correct answer is highlighted below.'}
+          {answeredCorrectly ? 'Correct!' : 'Incorrect - the correct answer is highlighted below:'}
         </p>
       )}
 
